@@ -1,0 +1,533 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --primary: #ff4444;
+    --primary-dark: #cc0000;
+    --bg: #0a0a0a;
+    --bg-card: #1a1a1a;
+    --bg-card-hover: #222;
+    --text: #f0f0f0;
+    --text-dim: #888;
+    --accent-green: #00e676;
+    --accent-yellow: #ffab00;
+    --accent-blue: #448aff;
+    --rest-color: #00bcd4;
+    --work-color: #ff4444;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+.screen {
+    display: none;
+    min-height: 100vh;
+    padding: 20px;
+    max-width: 480px;
+    margin: 0 auto;
+}
+
+.screen.active {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* HOME */
+.logo-container {
+    margin-top: 40px;
+    text-align: center;
+}
+
+.logo {
+    font-size: 72px;
+    font-weight: 900;
+    letter-spacing: 12px;
+    color: var(--primary);
+    text-shadow: 0 0 40px rgba(255, 68, 68, 0.4);
+    line-height: 1;
+}
+
+.logo-sub {
+    font-size: 18px;
+    letter-spacing: 16px;
+    color: var(--text-dim);
+    margin-top: 4px;
+}
+
+.tagline {
+    color: var(--text-dim);
+    margin-top: 12px;
+    font-size: 14px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+.equipment-section, .duration-section {
+    width: 100%;
+    margin-top: 32px;
+}
+
+.equipment-section h3, .duration-section h3 {
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: var(--text-dim);
+    margin-bottom: 12px;
+}
+
+.equipment-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.tag {
+    padding: 8px 16px;
+    border-radius: 20px;
+    font-size: 13px;
+    background: var(--bg-card);
+    color: var(--text-dim);
+    border: 1px solid #333;
+    cursor: pointer;
+    transition: all 0.2s;
+    user-select: none;
+}
+
+.tag.active {
+    background: rgba(255, 68, 68, 0.15);
+    color: var(--primary);
+    border-color: var(--primary);
+}
+
+.duration-buttons {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+
+.btn-duration {
+    background: var(--bg-card);
+    border: 2px solid #333;
+    border-radius: 16px;
+    padding: 20px;
+    color: var(--text);
+    cursor: pointer;
+    transition: all 0.2s;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+}
+
+.btn-duration:hover, .btn-duration.selected {
+    border-color: var(--primary);
+    background: rgba(255, 68, 68, 0.1);
+}
+
+.btn-duration.selected {
+    box-shadow: 0 0 20px rgba(255, 68, 68, 0.2);
+}
+
+.duration-number {
+    font-size: 42px;
+    font-weight: 900;
+    color: var(--primary);
+    line-height: 1;
+}
+
+.duration-label {
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: var(--text-dim);
+}
+
+.duration-desc {
+    font-size: 11px;
+    color: var(--text-dim);
+    margin-top: 4px;
+}
+
+.btn-start {
+    width: 100%;
+    padding: 18px;
+    background: var(--primary);
+    color: white;
+    border: none;
+    border-radius: 14px;
+    font-size: 18px;
+    font-weight: 800;
+    letter-spacing: 3px;
+    cursor: pointer;
+    margin-top: 32px;
+    transition: all 0.2s;
+    text-transform: uppercase;
+}
+
+.btn-start:hover {
+    background: var(--primary-dark);
+    transform: scale(1.02);
+}
+
+.btn-start:active {
+    transform: scale(0.98);
+}
+
+/* WORKOUT SCREEN */
+#screen-workout {
+    padding: 16px;
+}
+
+#screen-workout.active {
+    display: flex;
+    flex-direction: column;
+}
+
+.workout-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 16px;
+}
+
+.btn-back {
+    background: none;
+    border: none;
+    color: var(--text);
+    font-size: 24px;
+    cursor: pointer;
+    padding: 8px;
+}
+
+.workout-header h2 {
+    flex: 1;
+    font-size: 16px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+.badge {
+    background: var(--primary);
+    color: white;
+    padding: 4px 12px;
+    border-radius: 12px;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.workout-progress {
+    margin-bottom: 20px;
+}
+
+.progress-bar {
+    height: 4px;
+    background: #333;
+    border-radius: 2px;
+    overflow: hidden;
+}
+
+.progress-fill {
+    height: 100%;
+    background: var(--primary);
+    border-radius: 2px;
+    transition: width 0.3s;
+    width: 0%;
+}
+
+.progress-text {
+    font-size: 12px;
+    color: var(--text-dim);
+    margin-top: 6px;
+    display: block;
+}
+
+/* EXERCISE CARD */
+.exercise-card {
+    background: var(--bg-card);
+    border-radius: 20px;
+    padding: 24px;
+    text-align: center;
+    margin-bottom: 20px;
+    border: 1px solid #2a2a2a;
+    animation: slideIn 0.3s ease;
+}
+
+@keyframes slideIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.exercise-type-badge {
+    display: inline-block;
+    padding: 4px 12px;
+    border-radius: 10px;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 12px;
+    background: rgba(68, 138, 255, 0.15);
+    color: var(--accent-blue);
+}
+
+.exercise-type-badge.kettlebell {
+    background: rgba(255, 171, 0, 0.15);
+    color: var(--accent-yellow);
+}
+
+.exercise-type-badge.elastic {
+    background: rgba(0, 230, 118, 0.15);
+    color: var(--accent-green);
+}
+
+.exercise-type-badge.chair {
+    background: rgba(156, 39, 176, 0.15);
+    color: #ce93d8;
+}
+
+.exercise-name {
+    font-size: 28px;
+    font-weight: 900;
+    margin-bottom: 8px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.exercise-reps {
+    font-size: 20px;
+    color: var(--primary);
+    font-weight: 700;
+    margin-bottom: 16px;
+}
+
+.btn-how {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid #333;
+    color: var(--text-dim);
+    padding: 8px 20px;
+    border-radius: 20px;
+    font-size: 13px;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.btn-how:hover {
+    background: rgba(255, 255, 255, 0.1);
+    color: var(--text);
+}
+
+.exercise-instructions {
+    text-align: left;
+    margin-top: 16px;
+    padding-top: 16px;
+    border-top: 1px solid #333;
+}
+
+.exercise-instructions ol {
+    padding-left: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.exercise-instructions li {
+    font-size: 14px;
+    color: var(--text-dim);
+    line-height: 1.5;
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* TIMER */
+.timer-container {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.timer-display {
+    font-size: 72px;
+    font-weight: 900;
+    font-variant-numeric: tabular-nums;
+    color: var(--work-color);
+    text-shadow: 0 0 30px rgba(255, 68, 68, 0.3);
+    transition: color 0.3s;
+    line-height: 1;
+}
+
+.timer-display.rest {
+    color: var(--rest-color);
+    text-shadow: 0 0 30px rgba(0, 188, 212, 0.3);
+}
+
+.timer-label {
+    font-size: 14px;
+    letter-spacing: 4px;
+    color: var(--work-color);
+    margin-top: 4px;
+    font-weight: 700;
+    transition: color 0.3s;
+}
+
+.timer-label.rest {
+    color: var(--rest-color);
+}
+
+.timer-controls {
+    display: flex;
+    justify-content: center;
+    gap: 16px;
+    margin-top: 16px;
+}
+
+.btn-timer {
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    border: 2px solid #444;
+    background: var(--bg-card);
+    color: var(--text);
+    font-size: 20px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s;
+}
+
+.btn-timer:hover {
+    border-color: var(--primary);
+    background: rgba(255, 68, 68, 0.1);
+}
+
+/* ROUND EXERCISES LIST */
+.round-exercises {
+    background: var(--bg-card);
+    border-radius: 16px;
+    padding: 16px;
+    border: 1px solid #2a2a2a;
+}
+
+.round-exercises h3 {
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: var(--text-dim);
+    margin-bottom: 12px;
+}
+
+#exercise-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+#exercise-list li {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 12px;
+    border-radius: 10px;
+    font-size: 14px;
+    transition: all 0.2s;
+}
+
+#exercise-list li.current {
+    background: rgba(255, 68, 68, 0.1);
+    border: 1px solid rgba(255, 68, 68, 0.3);
+}
+
+#exercise-list li.done {
+    opacity: 0.4;
+    text-decoration: line-through;
+}
+
+.exercise-number {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: #333;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    font-weight: 700;
+    flex-shrink: 0;
+}
+
+li.current .exercise-number {
+    background: var(--primary);
+}
+
+li.done .exercise-number {
+    background: var(--accent-green);
+}
+
+.exercise-info {
+    flex: 1;
+}
+
+.exercise-info-name {
+    font-weight: 600;
+}
+
+.exercise-info-reps {
+    font-size: 12px;
+    color: var(--text-dim);
+}
+
+/* COMPLETE SCREEN */
+#screen-complete.active {
+    justify-content: center;
+}
+
+.complete-content {
+    text-align: center;
+}
+
+.complete-icon {
+    font-size: 80px;
+    margin-bottom: 20px;
+}
+
+.complete-content h1 {
+    font-size: 32px;
+    font-weight: 900;
+    letter-spacing: 3px;
+    color: var(--accent-green);
+    margin-bottom: 12px;
+}
+
+.complete-content p {
+    color: var(--text-dim);
+    font-size: 16px;
+    margin-bottom: 32px;
+}
+
+/* PULSE ANIMATION */
+@keyframes pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+}
+
+.timer-display.pulse {
+    animation: pulse 1s infinite;
+}
+
+/* RESPONSIVE */
+@media (max-width: 360px) {
+    .logo { font-size: 56px; }
+    .timer-display { font-size: 56px; }
+    .exercise-name { font-size: 22px; }
+}

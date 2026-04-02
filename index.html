@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JAB Machine - Treino Calistenia</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="app">
+        <!-- Tela Inicial -->
+        <div id="screen-home" class="screen active">
+            <div class="logo-container">
+                <div class="logo">JAB</div>
+                <div class="logo-sub">MACHINE</div>
+            </div>
+            <p class="tagline">Treino intenso. Sem desculpas.</p>
+
+            <div class="equipment-section">
+                <h3>Seus equipamentos</h3>
+                <div class="equipment-tags">
+                    <span class="tag active">Peso Corporal</span>
+                    <span class="tag active">Kettlebell 20kg</span>
+                    <span class="tag active">Elástico 25kg</span>
+                    <span class="tag active">Cadeira/Apoio</span>
+                </div>
+            </div>
+
+            <div class="duration-section">
+                <h3>Duração do treino</h3>
+                <div class="duration-buttons">
+                    <button class="btn-duration" data-duration="16" onclick="selectDuration(16)">
+                        <span class="duration-number">16</span>
+                        <span class="duration-label">minutos</span>
+                        <span class="duration-desc">4 rounds</span>
+                    </button>
+                    <button class="btn-duration" data-duration="32" onclick="selectDuration(32)">
+                        <span class="duration-number">32</span>
+                        <span class="duration-label">minutos</span>
+                        <span class="duration-desc">8 rounds</span>
+                    </button>
+                </div>
+            </div>
+
+            <button class="btn-start" onclick="generateWorkout()">GERAR TREINO</button>
+        </div>
+
+        <!-- Tela do Treino -->
+        <div id="screen-workout" class="screen">
+            <div class="workout-header">
+                <button class="btn-back" onclick="goHome()">&larr;</button>
+                <h2 id="workout-title">Treino</h2>
+                <span id="workout-duration-badge" class="badge">16 min</span>
+            </div>
+
+            <div class="workout-progress">
+                <div class="progress-bar">
+                    <div id="progress-fill" class="progress-fill"></div>
+                </div>
+                <span id="progress-text" class="progress-text">Round 1/4</span>
+            </div>
+
+            <!-- Card do exercício atual -->
+            <div id="exercise-card" class="exercise-card">
+                <div class="exercise-type-badge" id="exercise-type-badge">Peso Corporal</div>
+                <h2 id="exercise-name" class="exercise-name">Burpee</h2>
+                <div id="exercise-reps" class="exercise-reps">12 repetições</div>
+                <button class="btn-how" onclick="toggleInstructions()">Como executar?</button>
+                <div id="exercise-instructions" class="exercise-instructions hidden">
+                    <ol id="instructions-list"></ol>
+                </div>
+            </div>
+
+            <!-- Timer -->
+            <div id="timer-container" class="timer-container">
+                <div id="timer-display" class="timer-display">00:40</div>
+                <div id="timer-label" class="timer-label">TRABALHO</div>
+                <div class="timer-controls">
+                    <button class="btn-timer" id="btn-play" onclick="toggleTimer()">&#9654;</button>
+                    <button class="btn-timer" onclick="skipExercise()">&#9197;</button>
+                </div>
+            </div>
+
+            <!-- Lista de exercícios do round -->
+            <div class="round-exercises">
+                <h3 id="round-title">Exercícios do Round</h3>
+                <ul id="exercise-list"></ul>
+            </div>
+        </div>
+
+        <!-- Tela de conclusão -->
+        <div id="screen-complete" class="screen">
+            <div class="complete-content">
+                <div class="complete-icon">&#128170;</div>
+                <h1>TREINO COMPLETO!</h1>
+                <p id="complete-stats"></p>
+                <button class="btn-start" onclick="goHome()">NOVO TREINO</button>
+            </div>
+        </div>
+    </div>
+
+    <audio id="beep-work" preload="auto"></audio>
+    <audio id="beep-rest" preload="auto"></audio>
+    <audio id="beep-complete" preload="auto"></audio>
+
+    <script src="exercises.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
