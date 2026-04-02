@@ -10,6 +10,7 @@ let isWorkPhase = true;
 let isTimerRunning = false;
 let workTime = 40;
 let restTime = 20;
+let autoContinue = false;
 
 // === AUDIO ===
 const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
@@ -46,6 +47,56 @@ function playCompleteBeep() {
 
 function playCountdownBeep() {
     playBeep(660, 100, 1);
+}
+
+function playStartupSound() {
+    // Rising power-up sound
+    const notes = [330, 440, 554, 659, 880];
+    notes.forEach((freq, i) => {
+        setTimeout(() => {
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            osc.frequency.value = freq;
+            gain.gain.value = 0.2;
+            gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.2);
+            osc.start();
+            osc.stop(audioCtx.currentTime + 0.2);
+        }, i * 100);
+    });
+}
+
+// === VOICE (Text-to-Speech) ===
+function speak(text) {
+    if (!('speechSynthesis' in window)) return;
+    window.speechSynthesis.cancel();
+    const utterance = new SpeechSynthesisUtterance(text);
+    utterance.lang = 'pt-BR';
+    utterance.rate = 1.0;
+    utterance.pitch = 1.0;
+    utterance.volume = 1.0;
+    // Try to pick a Portuguese voice
+    const voices = window.speechSynthesis.getVoices();
+    const ptVoice = voices.find(v => v.lang.startsWith('pt'));
+    if (ptVoice) utterance.voice = ptVoice;
+    window.speechSynthesis.speak(utterance);
+}
+
+function announceExercise(name, reps) {
+    speak(`${name}. ${reps}`);
+}
+
+function announceRest() {
+    speak('Descanse');
+}
+
+function announceRound(num) {
+    speak(`Round ${num}`);
+}
+
+function announceComplete() {
+    speak('Treino completo! Parabéns!');
 }
 
 // === DURATION SELECTION ===
@@ -114,6 +165,8 @@ function generateWorkout() {
     document.getElementById('workout-duration-badge').textContent = selectedDuration + ' min';
 
     showScreen('screen-workout');
+    playStartupSound();
+    setTimeout(() => announceRound(1), 600);
     loadRound();
 }
 
@@ -216,11 +269,26 @@ function loadExercise() {
         else if (i === currentExerciseIndex) li.classList.add('current');
     });
 
+    // Announce exercise by voice
+    announceExercise(ex.name, ex.reps);
+
     // Setup timer for work phase
     isWorkPhase = true;
     timeRemaining = workTime;
     updateTimerDisplay();
-    stopTimer();
+
+    // Auto-continue if timer was already running, otherwise wait for user
+    if (isTimerRunning) {
+        // Timer is running from previous exercise, keep it going
+        clearInterval(timerInterval);
+        timerInterval = null;
+        isTimerRunning = false;
+        startTimer();
+    } else if (autoContinue) {
+        // Auto-start after rest phase
+        autoContinue = false;
+        startTimer();
+    }
 }
 
 function toggleInstructions() {
@@ -281,12 +349,19 @@ function startTimer() {
             if (isWorkPhase) {
                 // Work phase ended, start rest
                 playRestBeep();
+                announceRest();
                 isWorkPhase = false;
                 timeRemaining = restTime;
             } else {
-                // Rest phase ended, next exercise
+                // Rest phase ended, next exercise - auto-continue
                 playWorkBeep();
+                autoContinue = true;
                 currentExerciseIndex++;
+                // Announce new round if starting a new one
+                const round = currentWorkout[currentRound];
+                if (currentExerciseIndex >= round.length && currentRound + 1 < totalRounds) {
+                    setTimeout(() => announceRound(currentRound + 2), 300);
+                }
                 loadExercise();
                 return;
             }
@@ -313,6 +388,7 @@ function skipExercise() {
 function workoutComplete() {
     stopTimer();
     playCompleteBeep();
+    setTimeout(() => announceComplete(), 500);
 
     const totalExercises = currentWorkout.reduce((sum, r) => sum + r.length, 0);
     document.getElementById('complete-stats').textContent =
@@ -325,5 +401,11 @@ function workoutComplete() {
 }
 
 // === INIT ===
+// Pre-load voices for TTS
+if ('speechSynthesis' in window) {
+    window.speechSynthesis.getVoices();
+    window.speechSynthesis.onvoiceschanged = () => window.speechSynthesis.getVoices();
+}
+
 // Pre-select 16 min
 selectDuration(16);
