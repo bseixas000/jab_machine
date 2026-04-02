@@ -11,6 +11,21 @@ let isTimerRunning = false;
 let workTime = 40;
 let restTime = 20;
 let autoContinue = false;
+let activeEquipment = new Set(['bodyweight', 'kettlebell', 'elastic', 'chair']);
+
+// === EQUIPMENT TOGGLE ===
+function toggleEquipment(el) {
+    const cat = el.dataset.category;
+    // Don't allow deselecting all - must keep at least one
+    if (el.classList.contains('active') && activeEquipment.size <= 1) return;
+
+    el.classList.toggle('active');
+    if (el.classList.contains('active')) {
+        activeEquipment.add(cat);
+    } else {
+        activeEquipment.delete(cat);
+    }
+}
 
 // === AUDIO ===
 const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
@@ -134,26 +149,24 @@ function generateWorkout() {
     totalRounds = selectedDuration === 16 ? 4 : 8;
     const exercisesPerRound = 4;
 
-    // Build workout: each round has 4 exercises, mix categories
+    // Build workout: each round has 4 exercises, mix active categories
     currentWorkout = [];
-    const categories = ['bodyweight', 'kettlebell', 'elastic', 'chair'];
+    const categories = [...activeEquipment];
 
     for (let r = 0; r < totalRounds; r++) {
         const roundExercises = [];
-        const shuffledCategories = shuffleArray(categories);
-
+        // Fill 4 exercises per round, cycling through active categories
         for (let c = 0; c < exercisesPerRound; c++) {
-            const cat = shuffledCategories[c];
+            const cat = categories[c % categories.length];
             const catExercises = EXERCISES.filter(e => e.category === cat);
-            // Pick a random exercise from category, avoid repeats in this round
             const available = catExercises.filter(e =>
                 !roundExercises.some(re => re.name === e.name)
             );
-            const pick = available[Math.floor(Math.random() * available.length)]
-                || catExercises[Math.floor(Math.random() * catExercises.length)];
-            roundExercises.push({ ...pick });
+            const shuffled = shuffleArray(available.length ? available : catExercises);
+            roundExercises.push({ ...shuffled[0] });
         }
-        currentWorkout.push(roundExercises);
+        // Shuffle exercise order within the round
+        currentWorkout.push(shuffleArray(roundExercises));
     }
 
     currentRound = 0;
